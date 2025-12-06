@@ -88,6 +88,15 @@
 	<string name="char_tooltip_fullsheet">Full Sheet</string>
 	<string name="char_tooltip_minisheet">Mini Sheet</string>
 
+	<!-- Custom -->
+	<string name="char_label_mask_name">NOMBRE DE MASCARITA</string>
+	<string name="char_label_real_name">NOMBRE REAL</string>
+	<string name="char_label_mask_power">PODER DE MASCARITA</string>
+	<string name="char_label_impulse">Impulso</string>
+	<string name="char_label_impulse">Moral: Técnico(2) / Rudo(5)</string>
+	<string name="char_label_attributes">Atributos</string>
+	<string name="char_label_styles">Estilos</string>
+
 	<string name="char_label_name">NAME</string>
 	<string name="char_label_race">RACE</string>
 	<string name="char_label_gender">GENDER</string>
@@ -105,7 +114,7 @@
 	<string name="char_tooltip_inv_none">Not Carried</string>
 	<string name="char_tooltip_inv_carried">Carried</string>
 	<string name="char_tooltip_inv_equipped">Equipped</string>
-	<string name="char_label_attributes">Attributes / Skills</string>
+	<!-- <string name="char_label_attributes">Attributes / Skills</string> -->
 	<string name="char_label_abilities">Abilities</string>
 	<string name="char_label_itemlocation">Location</string>
 	<string name="char_label_itemname">Name</string>

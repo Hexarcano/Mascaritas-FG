@@ -77,49 +77,24 @@
 
 			<picture_charsheet_v2 name="portrait" />
 
-			<string_labeled name="name">
-				<anchored to="rightanchor" height="30">
-					<top offset="5" />
-					<right relation="current" offset="-5" />
-					<left parent="leftanchor" relation="current" offset="5" />
+			<string_labeled name="real_name">
+				<anchored to="rightanchor" width="120" height="30">
+					<top />
+					<right offset="-5" />
 				</anchored>
-				<labelres>char_label_name</labelres>
+				<labelres>char_label_real_name</labelres>
+			</string_labeled>
+
+			<string_labeled name="mask_name">
+				<anchored to="real_name" height="30">
+					<top offset="5"/> 
+					<right anchor="left" offset="-10" />
+					
+					<left parent="portrait" anchor="right" offset="10" /> 
+				</anchored>
+				<labelres>char_label_mask_name</labelres>
 				<font>charsheet_header</font>
 			</string_labeled>
-		</sheetdata>
-	</windowclass>
-	<windowclass name="charsheet_overview_base_alt">
-		<frame>groupbox</frame>
-		<margins control="0,0,0,15" />
-		<script>
-			function onInit()
-				if RecordDataManager.getLockMode("charsheet") then
-					self.onLockModeChanged(WindowManager.getWindowReadOnlyState(self));
-				end
-			end
-			function onLockModeChanged(bReadOnly)
-				WindowManager.callSafeControlsSetLockMode(self, { "name", }, bReadOnly);
-			end
-		</script>
-		<sheetdata>
-			<anchor_content_charsheet_header_top />
-			<anchor_content_charsheet_header_left />
-			<anchor_content_charsheet_header_right />
-
-			<picture_charsheet_v2 name="portrait" />
-
-			<label_charframetop name="nametitle">
-				<anchored to="rightanchor" height="20">
-					<top />
-					<right relation="current" offset="-10" />
-					<left parent="leftanchor" relation="current" offset="10" />
-				</anchored>
-				<static textres="char_label_name" />
-			</label_charframetop>
-			<stringu name="name">
-				<anchored to="nametitle" position="below" offset="0,0" height="30" />
-				<font>charsheet_header</font>
-			</stringu>
 		</sheetdata>
 	</windowclass>
 	<windowclass name="charsheet_overview" copy="charsheet_overview_base_v2" />
