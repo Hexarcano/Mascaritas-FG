@@ -13,7 +13,7 @@
 
 			<!-- Right Group (Impulse) - Fixed Width -->
 			<genericcontrol name="frame_top_right">
-				<anchored position="insidetopright" width="120" height="80" />
+				<anchored position="insidetopright" width="120" height="70" />
 				<frame name="groupbox" />
 			</genericcontrol>
 			<string_labeled name="impulse_val">
@@ -32,7 +32,11 @@
 				<frame name="groupbox" />
 			</genericcontrol>
 			<string_labeled name="mask_power_val">
-				<anchored to="frame_top_left" position="insidetop" offset="5,20" height="20" />
+				<anchored to="frame_top_left">
+					<top offset="20" />
+					<left offset="20" />
+					<right offset="-20" />
+				</anchored>
 				<labelres>char_label_mask_power</labelres>
 			</string_labeled>
 
