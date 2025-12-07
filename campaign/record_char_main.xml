@@ -16,10 +16,17 @@
 				<anchored position="insidetopright" width="120" height="70" />
 				<frame name="groupbox" />
 			</genericcontrol>
-			<string_labeled name="impulse_val">
-				<anchored to="frame_top_right" position="insidetop" offset="5,20" height="20" />
+			<number_labeled name="impulse_val">
+				<anchored to="frame_top_right">
+					<top offset="20" />
+					<left offset="20" />
+					<right offset="-20" />
+					<size>
+						<height>20</height>
+					</size>
+				</anchored>
 				<labelres>char_label_impulse</labelres>
-			</string_labeled>
+			</number_labeled>
 
 			<!-- Left Group (Mask Power) - Responsive -->
 			<genericcontrol name="frame_top_left">
