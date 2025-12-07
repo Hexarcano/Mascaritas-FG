@@ -93,7 +93,7 @@
 	<string name="char_label_real_name">NOMBRE REAL</string>
 	<string name="char_label_mask_power">PODER DE MASCARITA</string>
 	<string name="char_label_impulse">Impulso</string>
-	<string name="char_label_impulse">Moral: Técnico(2) / Rudo(5)</string>
+	<string name="char_label_moral">Moral: Técnico(2) / Rudo(5)</string>
 	<string name="char_label_attributes">Atributos</string>
 	<string name="char_label_styles">Estilos</string>
 
