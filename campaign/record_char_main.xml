@@ -16,17 +16,68 @@
 				<anchored position="insidetopright" width="120" height="70" />
 				<frame name="groupbox" />
 			</genericcontrol>
-			<number_labeled name="impulse_val">
+
+			<!-- IMPULSE GROUP CONTENT -->
+			
+			<!-- Title -->
+			<label_frametop>
+				<anchored to="frame_top_right" />
+				<static textres="char_label_impulse" />
+			</label_frametop>
+
+			<!-- Number Field (Center) - Basic version -->
+			<basicnumber name="impulse_val">
 				<anchored to="frame_top_right">
-					<top offset="20" />
-					<left offset="20" />
-					<right offset="-20" />
-					<size>
-						<height>20</height>
-					</size>
+					<top offset="25" />
+					<left offset="40" />
+					<size width="40" height="30" />
 				</anchored>
-				<labelres>char_label_impulse</labelres>
-			</number_labeled>
+				<readonly />
+				<frame name="fielddark" offset="5,1,5,1" />
+			</basicnumber>
+
+			<!-- Button Decrease (Left) -->
+			<buttoncontrol name="impulse_spend">
+				<anchored to="frame_top_right">
+					<top offset="30" />
+					<left offset="15" />
+					<size width="20" height="20" />
+				</anchored>
+				<state text="-" frame="buttonup" />
+				<state text="-" frame="buttondown" />
+				<font>button-white</font>
+				<tooltip text="Gastar Impulso" />
+				<script>
+					function onButtonPress()
+						local node = window.getDatabaseNode();
+						local nVal = node.getChild("impulse_val").getValue();
+						if nVal > 0 then
+							node.getChild("impulse_val").setValue(nVal - 1);
+						end
+					end
+				</script>
+			</buttoncontrol>
+
+			<!-- Button Increase (Right) -->
+			<buttoncontrol name="impulse_gain">
+				<anchored to="frame_top_right">
+					<top offset="30" />
+					<right offset="-15" />
+					<size width="20" height="20" />
+				</anchored>
+				<state text="+" frame="buttonup" />
+				<state text="+" frame="buttondown" />
+				<font>button-white</font>
+				<tooltip text="Ganar Impulso" />
+				<script>
+					function onButtonPress()
+						local node = window.getDatabaseNode();
+						local nVal = node.getChild("impulse_val").getValue();
+						node.getChild("impulse_val").setValue(nVal + 1);
+					end
+				</script>
+			</buttoncontrol>
+
 
 			<!-- Left Group (Mask Power) - Responsive -->
 			<genericcontrol name="frame_top_left">
