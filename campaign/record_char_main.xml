@@ -55,7 +55,7 @@
 							node.getChild("impulse_val").setValue(nVal - 1);
 							
 							-- Chat Message
-							local sName = DB.getValue(node, "mask_name", DB.getValue(node, "name", "Luchador"));
+							local sName = DB.getValue(node, "mask_name");
 							local msg = {font = "msgfont", icon = "portrait_char_token"};
 							msg.text = sName .. " " .. Interface.getString("message_impulse_spend");
 							Comm.deliverChatMessage(msg);
@@ -82,7 +82,7 @@
 						node.getChild("impulse_val").setValue(nVal + 1);
 
 						-- Chat Message
-						local sName = DB.getValue(node, "mask_name", DB.getValue(node, "name", "Luchador"));
+						local sName = DB.getValue(node, "mask_name");
 						local msg = {font = "msgfont", icon = "portrait_char_token"};
 						msg.text = sName .. " " .. Interface.getString("message_impulse_gain");
 						Comm.deliverChatMessage(msg);
