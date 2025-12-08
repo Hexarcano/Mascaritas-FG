@@ -28,7 +28,7 @@
 			<!-- Number Field (Center) - Basic version -->
 			<basicnumber name="impulse_val">
 				<anchored to="frame_top_right">
-					<top offset="25" />
+					<top offset="30" />
 					<left offset="40" />
 					<size width="40" height="30" />
 				</anchored>
@@ -39,7 +39,7 @@
 			<!-- Button Decrease (Left) -->
 			<buttoncontrol name="impulse_spend">
 				<anchored to="frame_top_right">
-					<top offset="30" />
+					<top offset="35" />
 					<left offset="15" />
 					<size width="20" height="20" />
 				</anchored>
@@ -67,7 +67,7 @@
 			<!-- Button Increase (Right) -->
 			<buttoncontrol name="impulse_gain">
 				<anchored to="frame_top_right">
-					<top offset="30" />
+					<top offset="35" />
 					<right offset="-15" />
 					<size width="20" height="20" />
 				</anchored>
@@ -115,19 +115,23 @@
 
 			<!-- Right Group (Caídas) - Fixed Width -->
 			<genericcontrol name="frame_middle_right">
-				<anchored to="frame_top_right" position="below" offset="0,10" height="80" />
+				<anchored to="frame_top_right" position="below" height="70" />
 				<frame name="groupbox" />
 			</genericcontrol>
+
+			<!-- Caídas GROUP CONTENT -->
+
+			<!-- Title -->
 			<label_frametop>
 				<anchored to="frame_middle_right" />
-				<static>Ca&#237;das</static>
+				<static textres="char_label_caidas" />
 			</label_frametop>
 
 			<!-- Caídas: Current (Left) -->
 			<basicnumber name="wounds">
 				<anchored to="frame_middle_right">
 					<top offset="30" />
-					<left offset="20" />
+					<left offset="25" />
 					<size width="30" height="30" />
 				</anchored>
 				<frame name="fielddark" offset="5,1,5,1" />
@@ -145,7 +149,7 @@
 			<basicnumber name="wounds_max">
 				<anchored to="frame_middle_right">
 					<top offset="30" />
-					<right offset="-20" />
+					<right offset="-25" />
 					<size width="30" height="30" />
 				</anchored>
 				<readonly />
@@ -159,49 +163,61 @@
 				<anchored>
 					<top parent="frame_middle_right" />
 					<bottom parent="frame_middle_right" />
-					<left offset="15" />
-					<right parent="frame_middle_right" anchor="left" offset="-10" />
+					<left />
+					<right parent="frame_middle_right" anchor="left" />
 				</anchored>
 				<frame name="groupbox" />
 			</genericcontrol>
 			<label_frametop>
 				<anchored to="frame_middle_left" />
-				<static>Moral</static>
+				<static textres="char_label_style" />
 			</label_frametop>
 
-			<!-- Moral Value (2-5) -->
-			<basicnumber name="moral_score">
-				<anchored to="frame_middle_left" position="insidetopleft" offset="20,30" width="30" height="30" />
-				<default>2</default>
-				<frame name="fielddark" offset="5,1,5,1" />
+			<!-- Estilo Value (Cycler 2-5) -->
+			<button_stringcycler name="style_score">
+				<anchored to="frame_middle_left" position="insidetopleft" offset="50,35" width="30" height="20" />
+				<parameters>
+					<defaultlabel>-</defaultlabel>
+					<labels>2|3|4|5</labels>
+					<values>2|3|4|5</values>
+				</parameters>
 				<script>
 					function onInit()
+						if super and super.onInit then
+							super.onInit();
+						end
 						onValueChanged();
 					end
+					
 					function onValueChanged()
-						local n = getValue();
-						if n &lt; 2 then setValue(2); return; end
-						if n &gt; 5 then setValue(5); return; end
+						local sVal = getStringValue();
+						if sVal == "" or sVal == "-" then
+							window.style_label.setValue(Interface.getString("char_style_question"));
+							return;
+						end
 						
-						local sType = "T\195\169cnico";
-						if n &gt;= 4 then sType = "Rudo"; end
-						window.moral_label.setValue(sType);
+						local nVal = tonumber(sVal) or 2;
+						local sType = Interface.getString("char_style_tecnico");
+						
+						if nVal &gt;= 4 then
+							sType = Interface.getString("char_style_rudo");
+						end
+						
+						window.style_label.setValue(sType);
 					end
 				</script>
-			</basicnumber>
+			</button_stringcycler>
 
 			<!-- Moral Text -->
-			<stringcontrol name="moral_label">
+			<stringcontrol name="style_label">
 				<anchored to="frame_middle_left" position="insidetop" offset="0,35" height="20">
-					<left parent="moral_score" anchor="right" offset="10" />
-					<right offset="-10" />
+					<left parent="style_score" anchor="right" />
 				</anchored>
 				<readonly />
 				<font>sheetlabel</font>
 				<center />
-				<static>T\195\169cnico</static>
+				<static /> 
 			</stringcontrol>
-
 
 			<!-- === ROW 3: BOTTOM GROUP === -->
 
