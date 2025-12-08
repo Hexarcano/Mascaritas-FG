@@ -111,11 +111,103 @@
 			</string_labeled>
 
 
-			<!-- === ROW 2: BOTTOM GROUP === -->
+			<!-- === ROW 2: MIDDLE ROW === -->
+
+			<!-- Right Group (Caídas) - Fixed Width -->
+			<genericcontrol name="frame_middle_right">
+				<anchored to="frame_top_right" position="below" offset="0,10" height="80" />
+				<frame name="groupbox" />
+			</genericcontrol>
+			<label_frametop>
+				<anchored to="frame_middle_right" />
+				<static>Ca&#237;das</static>
+			</label_frametop>
+
+			<!-- Caídas: Current (Left) -->
+			<basicnumber name="wounds">
+				<anchored to="frame_middle_right">
+					<top offset="30" />
+					<left offset="20" />
+					<size width="30" height="30" />
+				</anchored>
+				<frame name="fielddark" offset="5,1,5,1" />
+				<default>0</default>
+				<script>
+					function onValueChanged()
+						local n = getValue();
+						if n &lt; 0 then setValue(0); end
+						if n &gt; 3 then setValue(3); end
+					end
+				</script>
+			</basicnumber>
+
+			<!-- Caídas: Max (Right) -->
+			<basicnumber name="wounds_max">
+				<anchored to="frame_middle_right">
+					<top offset="30" />
+					<right offset="-20" />
+					<size width="30" height="30" />
+				</anchored>
+				<readonly />
+				<default>3</default>
+				<frame name="fielddark" offset="5,1,5,1" />
+			</basicnumber>
+
+
+			<!-- Left Group (Moral) - Responsive -->
+			<genericcontrol name="frame_middle_left">
+				<anchored>
+					<top parent="frame_middle_right" />
+					<bottom parent="frame_middle_right" />
+					<left offset="15" />
+					<right parent="frame_middle_right" anchor="left" offset="-10" />
+				</anchored>
+				<frame name="groupbox" />
+			</genericcontrol>
+			<label_frametop>
+				<anchored to="frame_middle_left" />
+				<static>Moral</static>
+			</label_frametop>
+
+			<!-- Moral Value (2-5) -->
+			<basicnumber name="moral_score">
+				<anchored to="frame_middle_left" position="insidetopleft" offset="20,30" width="30" height="30" />
+				<default>2</default>
+				<frame name="fielddark" offset="5,1,5,1" />
+				<script>
+					function onInit()
+						onValueChanged();
+					end
+					function onValueChanged()
+						local n = getValue();
+						if n &lt; 2 then setValue(2); return; end
+						if n &gt; 5 then setValue(5); return; end
+						
+						local sType = "T\195\169cnico";
+						if n &gt;= 4 then sType = "Rudo"; end
+						window.moral_label.setValue(sType);
+					end
+				</script>
+			</basicnumber>
+
+			<!-- Moral Text -->
+			<stringcontrol name="moral_label">
+				<anchored to="frame_middle_left" position="insidetop" offset="0,35" height="20">
+					<left parent="moral_score" anchor="right" offset="10" />
+					<right offset="-10" />
+				</anchored>
+				<readonly />
+				<font>sheetlabel</font>
+				<center />
+				<static>T\195\169cnico</static>
+			</stringcontrol>
+
+
+			<!-- === ROW 3: BOTTOM GROUP === -->
 
 			<genericcontrol name="frame_bottom">
-				<anchored to="frame_top_left" position="belowleft" offset="0,15">
-					<right parent="frame_top_right" offset="0" />
+				<anchored to="frame_middle_left" position="belowleft" offset="0,15">
+					<right parent="frame_middle_right" offset="0" />
 					<bottom parent="" offset="-10" />
 				</anchored>
 				<frame name="groupbox" />
