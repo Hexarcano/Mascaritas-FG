@@ -222,7 +222,7 @@
 			<!-- === ROW 3: BOTTOM GROUP === -->
 
 			<genericcontrol name="frame_bottom">
-				<anchored to="frame_middle_left" position="belowleft" offset="0,15">
+				<anchored to="frame_middle_left" position="belowleft" >
 					<right parent="frame_middle_right" offset="0" />
 					<bottom parent="" offset="-10" />
 				</anchored>
