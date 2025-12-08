@@ -96,6 +96,8 @@
 	<string name="char_label_moral">Moral: Técnico(2) / Rudo(5)</string>
 	<string name="char_label_attributes">Atributos</string>
 	<string name="char_label_styles">Estilos</string>
+	<string name="message_impulse_gain">gan&#243; un punto de Impulso.</string>
+	<string name="message_impulse_spend">gast&#243; un punto de Impulso.</string>
 
 	<string name="char_label_name">NAME</string>
 	<string name="char_label_race">RACE</string>
